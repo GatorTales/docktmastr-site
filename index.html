@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Docket Master — Court Filing Automation by Fallon Law PC</title>
+<meta name="description" content="Docket Master monitors five court systems around the clock, downloads every filed PDF, files it to the right client folder, calendars hearings and deadlines, and emails the stamped document to your inbox — built and run daily by a practicing bankruptcy attorney.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #fafafa;
+    color: #1d1d1f;
+    line-height: 1.6;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+  h1 { font-size: 34px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  h2 { font-size: 22px; font-weight: 600; margin: 48px 0 14px; border-bottom: 1px solid #d2d2d7; padding-bottom: 8px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 22px 0 8px; }
+  p { margin-bottom: 12px; }
+  ul { margin: 0 0 12px 22px; }
+  li { margin-bottom: 6px; }
+  a { color: #0071e3; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(160deg, #0b1f3a 0%, #123a6b 60%, #0b5cad 100%);
+    color: #fff;
+    padding: 56px 20px 48px;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .hero h1 { color: #fff; font-size: 40px; }
+  .hero .tagline {
+    font-size: 21px;
+    font-weight: 500;
+    color: #dbe9ff;
+    margin: 10px 0 16px;
+    max-width: 760px;
+  }
+  .hero .lede {
+    font-size: 16px;
+    color: #b9d0f2;
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+  .hero .brandline {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #8fb4e6;
+    margin-bottom: 18px;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: #0b1f3a;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .cta-btn:hover { background: #e8f0fe; }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 14px;
+    margin: 28px 0 0;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px;
+    padding: 14px 18px;
+    min-width: 150px;
+    flex: 1;
+  }
+  .stat .num { font-size: 22px; font-weight: 700; color: #fff; }
+  .stat .label { font-size: 12px; color: #b9d0f2; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .subtitle { color: #6e6e73; font-size: 15px; margin-bottom: 32px; }
+
+  /* Cards */
+  .detail-card {
+    background: #fff;
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .detail-card h3 { margin-top: 0; }
+  .detail-card p:last-child, .detail-card ul:last-child { margin-bottom: 0; }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .feature-grid .detail-card { margin: 0; }
+  @media (max-width: 680px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 30px; }
+    .hero .tagline { font-size: 18px; }
+  }
+
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    background: #0071e3;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .step { display: flex; align-items: flex-start; margin: 14px 0; }
+  .step-content { flex: 1; }
+
+  .court-badge, .free-badge, .new-badge {
+    display: inline-block;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+    margin-left: 6px;
+  }
+  .court-badge { background: linear-gradient(135deg, #0071e3, #40a0ff); }
+  .free-badge { background: linear-gradient(135deg, #059669, #34d399); }
+  .new-badge { background: linear-gradient(135deg, #b45309, #f59e0b); }
+
+  .file-ref {
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12px;
+    background: #f5f5f7;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: #6e6e73;
+  }
+
+  /* Comparison table */
+  .table-wrap { overflow-x: auto; }
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    background: #fff;
+  }
+  .compare-table th {
+    background: #f5f5f7;
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid #d2d2d7;
+    white-space: nowrap;
+  }
+  .compare-table td { padding: 10px 16px; border-bottom: 1px solid #e5e5ea; vertical-align: top; }
+  .compare-table .check { color: #059669; font-weight: 700; }
+  .compare-table .x { color: #dc2626; }
+  .compare-table .partial { color: #b45309; }
+
+  pre.tree {
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    background: #f5f5f7;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    line-height: 1.5;
+    margin: 12px 0;
+  }
+
+  .pipeline-list { counter-reset: pipe; list-style: none; margin-left: 0; }
+  .pipeline-list li {
+    counter-increment: pipe;
+    padding-left: 40px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  .pipeline-list li::before {
+    content: counter(pipe);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 26px;
+    height: 26px;
+    background: #0b5cad;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .contact-block {
+    background: #0b1f3a;
+    color: #dbe9ff;
+    border-radius: 12px;
+    padding: 32px 28px;
+    margin: 48px 0 8px;
+    text-align: center;
+  }
+  .contact-block h2 { color: #fff; border: none; margin: 0 0 10px; }
+  .contact-block p { max-width: 620px; margin: 0 auto 18px; }
+  .contact-block a.cta-btn { background: #fff; color: #0b1f3a; }
+
+  footer {
+    text-align: center;
+    color: #86868b;
+    font-size: 13px;
+    padding: 24px 20px 40px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="brandline">docktmastr.fallonlaw.ai &nbsp;·&nbsp; Fallon Law PC &nbsp;·&nbsp; Atlanta, Georgia</div>
+    <h1>Docket Master</h1>
+    <p class="tagline">Every court filing downloaded, renamed, filed, calendared, and in your inbox — before you finish reading the notification email.</p>
+    <p class="lede">A solo attorney's autopilot for court filings. Docket Master monitors five court systems around the clock, downloads every PDF (merging multi-part filings into one document), files it to the right client folder in Google Drive, emails you the stamped copy, calendars hearings and deadlines, and sends real-time SMS alerts. No clicking, no downloading, no filing. It just happens — every 10 minutes, 24 hours a day.</p>
+    <a class="cta-btn" href="mailto:brad@fallonbusinesslaw.com?subject=Docket%20Master">Email Brad Fallon</a>
+    <div class="stats-bar">
+      <div class="stat"><div class="num">5</div><div class="label">Court systems monitored</div></div>
+      <div class="stat"><div class="num">Every 10 min</div><div class="label">Checks for new filings</div></div>
+      <div class="stat"><div class="num">1 PDF</div><div class="label">Always — even multi-part filings</div></div>
+      <div class="stat"><div class="num">24/7</div><div class="label">Nights, weekends, holidays</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <h2>The problem every solo knows</h2>
+  <p>A motion gets filed at 2 PM while you're in a hearing. By the time you check email, there are six new filings across three cases. You click the PACER link — it's already been used. You log in, pay $0.10 a page, download the PDF, rename it, drag it to the right client folder, check whether there's a hearing date buried in the text, create a calendar event, and text yourself a reminder. Then you forward the PDF to the client. Multiply that by every filing, every day, across federal bankruptcy, federal district, and three different state court systems.</p>
+  <p>Or you pay a docket-monitoring service and they'll email you a link. You still have to click the link, wait for the merge, download the file, rename it, file it to the client folder, check for hearings, calendar them, and forward the document to your client yourself. They saved you the PACER login — everything else is still your job.</p>
+  <div class="detail-card">
+    <h3>Docket Master does all of it.</h3>
+    <p>The filing hits your client folder, your calendar, your inbox, your phone, and your desktop before you've finished reading the notification email. One merged PDF, correctly named, in the right folder, attached to an email you can forward to the client in one click — with the hearing already on your calendar.</p>
+  </div>
+
+  <h2>What it does — the full inventory</h2>
+  <p class="subtitle">This is a working production system, not a roadmap. Everything below runs today, on real cases, in a real practice.</p>
+
+  <div class="feature-grid">
+    <div class="detail-card">
+      <h3>Watches the court email feed 24/7</h3>
+      <p>Every 10 minutes, Docket Master checks the court notification feed across five court systems: PACER bankruptcy, PACER district court, eFileGA, PeachCourt, and the Florida state courts. Nights, weekends, holidays — the 2 AM emergency motion is filed and calendared before morning coffee.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Downloads every filed PDF automatically</h3>
+      <p>Including PACER's one-time "free look" links (used before they go stale), with an automatic MFA login fallback when a link has already been consumed. Multi-part filings — a motion with twelve exhibits — are merged into a single PDF before you ever see them.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Names it right and files it right</h3>
+      <p>Every document is renamed to a standardized format — <span class="file-ref">D76 04-13-26 Certificate of Service.pdf</span> — docket number, date, description — and uploaded to the correct client's Google Drive folder within minutes of filing. Duplicate detection prevents double-filing.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Emails you the stamped PDF <span class="new-badge">SHIPPED</span></h3>
+      <p>The court-stamped document arrives in your inbox as an attachment — no links to click, no portal to visit. Forward it to the client in one click, or let Docket Master CC a per-client forwarding list automatically. This is the feature that replaces a paid docket service outright.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Text-only entries don't slip through <span class="new-badge">SHIPPED</span></h3>
+      <p>Minute entries, deficiency notices, text orders — docket entries with no PDF get their own email with the entry date and full docket text. Nothing on the docket goes unseen, ever.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Calendars hearings, 341 meetings, and deadlines</h3>
+      <p>Hearing notices become Google Calendar events with date, time, and location. 341 meetings are calendared with the dial-in numbers pulled from the notice. Deadline orders — schedules due, response dates — get their own events with staged reminders so nothing arrives as a surprise.</p>
+    </div>
+    <div class="detail-card">
+      <h3>SMS alerts, instantly</h3>
+      <p>Every filing triggers a text message: client name, filing description, and hearing date if there is one. You know about the emergency cash collateral motion while opposing counsel is still drafting the cover email.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Fails loudly, heals itself <span class="new-badge">SHIPPED</span></h3>
+      <p>If a download or upload fails, you get a failure-alert email that says exactly what happened and for which case — keyed by case number, no guessing. A self-healing retry pipeline reprocesses failures automatically once the underlying issue clears.</p>
+    </div>
+    <div class="detail-card">
+      <h3>Client communication engine <span class="new-badge">SHIPPED</span></h3>
+      <p>Filing emails can carry a personal, throttled Google-review ask — news-aware, so it never asks on a bad day for the case. A communications ledger tracks every touch; review detection drafts thank-you notes; click tracking shows what landed.</p>
+    </div>
+    <div class="detail-card">
+      <h3>An operational dashboard, not a black box</h3>
+      <p>The Case Filings sheet logs every filing — date, case, client, description, Drive link, hearing info — with dedicated Comms and Mailings tabs. It is the firm's operational dashboard: searchable, filterable, auditable. A permanent record of everything Docket Master has ever processed.</p>
+    </div>
+  </div>
+
+  <h2>The pipeline — one pass, every 10 minutes</h2>
+  <p>When a new court notification email arrives, Docket Master runs the whole sequence in a single automated pass:</p>
+  <ol class="pipeline-list">
+    <li><strong>Detect the court system</strong> — PACER Notice of Electronic Filing, eFileGA, PeachCourt, Florida eService/C-Track, or an informational notice — and parse the case number, docket number, and full docket text.</li>
+    <li><strong>Match the filing to a client</strong> with a five-strategy lookup against the master Client Index: exact match, contains match, two-digit/four-digit year expansion and contraction, and federal civil/adversary format handling (so <span class="file-ref">25-05164</span> matches <span class="file-ref">25-cv-05164-SEG-RGV</span>).</li>
+    <li><strong>Download the PDF</strong> — free one-time PACER link first; automatic MFA login fallback if the link was already used; headless-browser portal navigation for the state courts. Every file is validated as a real PDF before it goes anywhere.</li>
+    <li><strong>Merge multi-part filings</strong> into a single document — a motion plus its exhibits arrives as one file, ready to read, no "click here to combine" step.</li>
+    <li><strong>Standardize the filename</strong> — <span class="file-ref">D&lt;n&gt; MM-DD-YY Description.pdf</span> — with intelligent legal abbreviations ("Motion" → "Mtn", "Certificate" → "Cert") so filenames stay readable and compact.</li>
+    <li><strong>File it to Google Drive</strong> — the correct client's @FILED PLEADINGS folder (or @CLAIMS for proofs of claim), plus a timestamped copy to a permanent archive, with duplicate checks on both.</li>
+    <li><strong>Email the stamped PDF</strong> to the attorney's inbox — and optionally to a per-client forwarding list — with a clean subject line identifying the case, the document, and the docket number.</li>
+    <li><strong>Calendar anything with a date</strong> — hearings, 341 meetings with dial-ins, deadline orders — with staged reminders and deduplication so reprocessing never double-books.</li>
+    <li><strong>Log everything</strong> to the Case Filings sheet, fire the SMS alert, update the desktop notification popup, and mark the email as processed so the mailbox itself is an auditable record.</li>
+  </ol>
+
+  <h2>Supported court systems</h2>
+
+  <div class="detail-card">
+    <div class="step"><span class="step-num">1</span><div class="step-content">
+      <h3 style="margin:0 0 6px;">PACER Bankruptcy <span class="court-badge">GANB</span></h3>
+      <p style="margin:0;">Northern District of Georgia Bankruptcy Court. Notice-of-Electronic-Filing emails contain a one-time PDF link — free on first access <span class="free-badge">FREE</span>. If the link has already been used, Docket Master logs into PACER with auto-generated MFA codes and downloads the document at $0.10/page. Multi-document filings are merged into a single PDF.</p>
+    </div></div>
+    <div class="step"><span class="step-num">2</span><div class="step-content">
+      <h3 style="margin:0 0 6px;">PACER District Court <span class="court-badge">GAND</span></h3>
+      <p style="margin:0;">Northern District of Georgia District Court. Same PACER download mechanics as bankruptcy, different notice sender. Handles civil and adversary proceedings with format-aware case number matching.</p>
+    </div></div>
+    <div class="step"><span class="step-num">3</span><div class="step-content">
+      <h3 style="margin:0 0 6px;">eFileGA <span class="court-badge">TYLER</span></h3>
+      <p style="margin:0;">Georgia state courts on Tyler Technologies' eFileGA system. Notification emails link to the state court portal; Docket Master navigates the portal in a headless browser, authenticates, and downloads the PDF.</p>
+    </div></div>
+    <div class="step"><span class="step-num">4</span><div class="step-content">
+      <h3 style="margin:0 0 6px;">PeachCourt <span class="court-badge">GA STATE</span></h3>
+      <p style="margin:0;">Georgia state courts on the PeachCourt system. Intelligently skips non-filing emails (purchase receipts, activity notices) and downloads real filings from the PeachCourt portal.</p>
+    </div></div>
+    <div class="step"><span class="step-num">5</span><div class="step-content">
+      <h3 style="margin:0 0 6px;">Florida Courts <span class="court-badge">FL</span></h3>
+      <p style="margin:0;">Two sub-types: eService (myflcourtaccess.com) uses a portal download; C-Track (flcourts.gov) attaches PDFs directly to the email. Handles both standard case formats (2024-CC-012212) and appellate formats (6D2026-0414).</p>
+    </div></div>
+  </div>
+
+  <h2>vs. the paid docket service</h2>
+  <p>Docket Master was built to replace a commercial docket-monitoring subscription — and it has. Here's the head-to-head:</p>
+  <div class="table-wrap">
+  <table class="compare-table">
+    <tr><th>Feature</th><th>Typical paid service</th><th>Docket Master</th></tr>
+    <tr><td>Download PACER PDFs</td><td class="check">Yes</td><td class="check">Yes</td></tr>
+    <tr><td>Email the filed PDF as an attachment</td><td class="partial">Link to their site</td><td class="check">Yes — stamped PDF attached, forward in one click</td></tr>
+    <tr><td>Merge multi-part filings into one PDF</td><td class="partial">Click a link, wait for the merge</td><td class="check">Instant — merged before delivery</td></tr>
+    <tr><td>Auto-file to client folders in Google Drive</td><td class="x">No</td><td class="check">Yes — correct folder, standardized name</td></tr>
+    <tr><td>Calendar hearings, 341s, and deadline orders</td><td class="x">No</td><td class="check">Yes — with dial-ins, staged reminders, dedup</td></tr>
+    <tr><td>Text-only docket entry alerts</td><td class="x">No</td><td class="check">Yes — every entry, PDF or not</td></tr>
+    <tr><td>SMS alerts</td><td class="x">No</td><td class="check">Yes — instant</td></tr>
+    <tr><td>Client forwarding lists</td><td class="x">No</td><td class="check">Yes — per-client CC on filing emails</td></tr>
+    <tr><td>State court support (eFileGA, PeachCourt, FL)</td><td class="x">No — PACER only</td><td class="check">Yes — 5 court systems</td></tr>
+    <tr><td>Failure alerts with self-healing retries</td><td class="x">No</td><td class="check">Yes — case-number-keyed, automatic reprocessing</td></tr>
+    <tr><td>Client communication engine</td><td class="x">No</td><td class="check">Yes — review asks, comm ledger, click tracking</td></tr>
+    <tr><td>Permanent archive + operational dashboard</td><td class="x">No</td><td class="check">Yes — Drive archive + Case Filings sheet with Comms and Mailings tabs</td></tr>
+  </table>
+  </div>
+
+  <h2>Under the hood</h2>
+  <p class="subtitle">The details matter — this is where most automation quietly fails, and where Docket Master doesn't.</p>
+
+  <div class="detail-card">
+    <h3>PACER one-time links <span class="free-badge">FREE</span></h3>
+    <p>PACER Notice of Electronic Filing emails include a one-time download link — the first access is free, no PACER charges. These links are <strong>single-use, not time-limited</strong>. Docket Master accesses the link in a headless browser and captures the PDF directly, so the free look is never wasted.</p>
+  </div>
+  <div class="detail-card">
+    <h3>MFA login fallback</h3>
+    <p>When a one-time link has already been used, Docket Master logs into PACER itself. PACER requires multi-factor authentication — the app generates a TOTP code from a stored secret, with retry logic and a fresh code on each attempt, then navigates to the document and downloads it at $0.10/page.</p>
+  </div>
+  <div class="detail-card">
+    <h3>Multi-document merging and PDF validation</h3>
+    <p>Some filings contain multiple documents — a motion with exhibits shows a selection page instead of a PDF. Docket Master detects this, downloads each part, and merges them into a single file. Every download is validated by checking the <span class="file-ref">%PDF</span> magic bytes; if a court returns an error page instead of a document, the app retries or falls back to login rather than filing garbage.</p>
+  </div>
+  <div class="detail-card">
+    <h3>Google Drive organization</h3>
+    <p>Every client has a standing folder structure:</p>
+<pre class="tree">CLIENTS/
+└── Jaguar Logistics Ch 11 26-54911/
+    ├── @FILED PLEADINGS/     ← court filings go here
+    │   └── @CLAIMS/          ← Proofs of Claim (bankruptcy)
+    └── [other client docs]</pre>
+    <p>Before uploading, Docket Master checks for an existing file with the same name — duplicates are skipped and logged. A separate archive folder keeps a timestamped copy of every filing for permanent retention, traceable back to its source email.</p>
+  </div>
+  <div class="detail-card">
+    <h3>Technical stack</h3>
+    <ul>
+      <li><strong>Runtime:</strong> Node.js, running every 10 minutes via macOS LaunchAgent, 24/7, with lock-file concurrency control and a hard per-run timeout</li>
+      <li><strong>Browser automation:</strong> Puppeteer (headless Chrome) — PACER downloads, MFA login, state court portals</li>
+      <li><strong>Google APIs:</strong> Gmail (court feed + label-based audit trail), Drive (filing + archive), Sheets (Client Index + Case Filings dashboard), Calendar (hearings, 341s, deadlines)</li>
+      <li><strong>PDF processing:</strong> pdf-lib for multi-part merges; magic-byte validation on every download</li>
+      <li><strong>SMS:</strong> Twilio</li>
+      <li><strong>AI:</strong> Claude-powered analysis in the communication engine and docket-entry handling</li>
+    </ul>
+  </div>
+
+  <h2>Built by a practicing attorney, run on real cases</h2>
+  <p>Docket Master wasn't built by a software vendor guessing at what attorneys need. It was built by <strong>Brad Fallon</strong> of Fallon Law PC — a solo bankruptcy and litigation attorney in Atlanta practicing in the Northern District of Georgia — because he needed it, and it has run his own practice's docket every day since. Every feature exists because a real filing, a real deadline, or a real 2 AM emergency motion demanded it.</p>
+  <p>The mission behind it: <em>build AI-powered tools that let a solo bankruptcy attorney operate like a well-staffed firm.</em> Docket Master is the piece that makes sure no filing, no hearing, and no deadline ever depends on someone remembering to check the docket.</p>
+
+  <div class="contact-block">
+    <h2>Want to know more?</h2>
+    <p>If you're a solo or small-firm attorney drowning in docket email and you'd like to see Docket Master in action — or talk about what it would take to run it on your docket — get in touch.</p>
+    <a class="cta-btn" href="mailto:brad@fallonbusinesslaw.com?subject=Docket%20Master">brad@fallonbusinesslaw.com</a>
+  </div>
+
+</div>
+
+<footer>
+  Docket Master by <a href="https://fallonbusinesslaw.com">Fallon Law PC</a> · Atlanta, Georgia · docktmastr.fallonlaw.ai
+</footer>
+
+</body>
+</html>
