@@ -1,0 +1,6 @@
+.git
+.wrangler
+.assetsignore
+node_modules
+wrangler.jsonc
+CLOUDFLARE-SETUP.md
