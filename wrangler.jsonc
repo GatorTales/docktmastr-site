@@ -1,6 +1,11 @@
 {
   // Static site: every file in this folder is published except those in .assetsignore.
+  // worker.js answers /api/* (guide sign-ups) and hands every other request to the static files.
   "name": "docktmastr-site",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
+  "main": "worker.js",
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // No database_id on purpose: Cloudflare creates the database on the first deploy
+  // (named with this Worker's name as a prefix). Sign-ups are in table guide_requests.
+  "d1_databases": [{ "binding": "LEADS" }]
 }
