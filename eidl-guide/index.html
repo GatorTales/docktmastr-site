@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free guide: SBA EIDL Offer in Compromise | Fallon Law PC</title>
+<meta name="description" content="A free 36-page guide to SBA EIDL offers in compromise: forms, procedure, proving the business closed, Treasury referral and tax effects. By Atlanta attorney Brad Fallon.">
+<meta property="og:title" content="Free guide: SBA EIDL Offer in Compromise">
+<meta property="og:description" content="Forms, procedure, proof that the business closed, and what to expect in 2026. By Brad Fallon, Fallon Law PC.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w">
+<a class="brand" href="/home/">Fallon Law PC</a>
+<nav aria-label="Main"><a href="/new-clients/">New clients</a><a href="/current-clients/">Current clients</a><a href="/how-we-work/">How we work</a><a href="https://docktmastr.fallonlaw.ai/">Docket Master</a></nav>
+</div></header>
+<main id="main">
+<div class="peach"><div class="w band stack">
+<p class="small" style="color:var(--ink);font-weight:600;text-transform:uppercase;letter-spacing:.08em">Free guide, December 2026 edition</p>
+<h1>SBA EIDL Offer in Compromise</h1>
+<p class="lead">A 36-page guide to settling or resolving a defaulted EIDL: the forms, where to send them, how to prove the business closed, how SBA values an offer, what happens after a Treasury referral, and the tax bill that can follow a settlement.</p>
+</div></div>
+<div class="band"><div class="w side">
+<div class="stack">
+<h2>What is inside</h2>
+<ul class="dots">
+<li>What changed from 2024 to 2026, including Treasury referrals and the end of the hardship plan</li>
+<li>The six requirements SBA applies before it will consider an offer</li>
+<li>Every form, with links to the current version</li>
+<li>How to answer a rejection that says the business is “still operating”</li>
+<li>How SBA calculates an acceptable offer, and why most reported EIDL “settlements” are collateral releases</li>
+<li>Cancellation-of-debt income and the insolvency exclusion</li>
+<li>A sample affidavit of business cessation and a submission checklist</li>
+</ul>
+<div class="note stack"><p><strong>A straight answer up front:</strong> as of this edition, no full settlement of a COVID-EIDL through an offer in compromise has been publicly confirmed. The guide explains what is still possible and what to do instead.</p></div>
+</div>
+<form id="guide" novalidate>
+<h2>Get the guide</h2>
+<div class="pair">
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
+<div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+</div>
+<div><label for="source">How did you hear about us? <span class="hint">optional</span></label>
+<select id="source" name="source">
+<option value="">Choose one</option>
+<option>Google search</option>
+<option>ChatGPT, Gemini, Perplexity or another AI tool</option>
+<option>Another website or article</option>
+<option>A friend, accountant or lawyer</option>
+<option>Something else</option>
+</select></div>
+<input type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn" type="submit">Get the PDF</button>
+<p id="err" class="small" role="alert" hidden></p>
+<p class="small">We use your name and email to follow up about SBA collection and to reply if you ask us to. We do not sell or share it. This does not make you a client of the firm. See our <a href="https://fallonbusinesslaw.com/privacy-policy">privacy policy</a>.</p>
+<div id="done" class="note stack" role="status" hidden>
+<p><strong>Thank you. Your download should start now.</strong></p>
+<p><a class="btn" id="dl" href="/guides/sba-eidl-offer-in-compromise.pdf" download>Download the PDF</a></p>
+<p>Want Brad to look at your loan? <a href="/new-clients/">Tell us what is going on</a> or call <a href="tel:+16784536411">(678) 453-6411</a>.</p>
+</div>
+</form>
+</div></div>
+<div class="pale band"><div class="w side">
+<h2>About the author</h2>
+<div class="stack">
+<p>Brad Fallon is an Atlanta lawyer whose practice includes Chapter 11 bankruptcy, Subchapter V cases and SBA loan workouts. He advises EIDL borrowers anywhere in the United States on SBA and Treasury collection, which is federal. For bankruptcy and state-law questions outside Georgia, the firm works with or refers you to local counsel.</p>
+<p>Because the firm receives many EIDL calls, it handles them through a paid strategy session: $500, paid before the call, and credited in full toward any engagement you sign within 30 days.</p>
+</div>
+</div></div>
+<script>
+{
+const f=document.getElementById('guide'),done=document.getElementById('done'),err=document.getElementById('err'),dl=document.getElementById('dl');
+f.addEventListener('submit',async e=>{
+e.preventDefault();err.hidden=true;
+const name=f.elements.name.value.trim(),email=f.elements.email.value.trim();
+if(!name||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Please enter your name and a valid email address.';err.hidden=false;return;}
+try{await fetch('/api/guide-request',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,email,source:f.elements.source.value,company_website:f.elements.company_website.value,page:location.pathname,ref:document.referrer})});}catch(_){}
+done.hidden=false;f.querySelector('button[type=submit]').hidden=true;dl.click();
+});
+}
+</script>
+</main>
+<footer><div class="w">
+<div>
+<p><strong>Fallon Law PC</strong><br>1201 W. Peachtree St. NW, Suite 2300<br>Atlanta, Georgia 30309</p>
+<p><a href="tel:+16784536411">(678) 453-6411</a><br><a href="mailto:brad@fallonbusinesslaw.com">brad@fallonbusinesslaw.com</a></p>
+</div>
+<div>
+<p><a href="/policy/">AI policy</a> &nbsp; <a href="https://fallonbusinesslaw.com/">Main firm website</a> &nbsp; <a href="https://fallonbusinesslaw.com/privacy-policy">Privacy policy</a></p>
+<p>Attorney advertising. Brad Fallon is the attorney responsible for this site. It gives general information, not legal advice. Reading it or contacting the firm does not make you a client; that takes a signed engagement agreement. Results depend on the facts of each case.</p>
+<p>We are a debt relief agency. We help people file for bankruptcy relief under the Bankruptcy Code.</p>
+</div>
+</div></footer>
+</body>
+</html>
