@@ -1,0 +1,6 @@
+{
+  // Static site: every file in this folder is published except those in .assetsignore.
+  "name": "docktmastr-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}

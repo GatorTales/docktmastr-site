@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New clients | Fallon Law PC</title>
+<meta name="description" content="Tell Brad Fallon what is going on. Answer a few questions, or call (678) 453-6411.">
+<meta property="og:title" content="New clients | Fallon Law PC">
+<meta property="og:description" content="Tell Brad Fallon what is going on. Answer a few questions, or call (678) 453-6411.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="w">
+<a class="brand" href="/home/">Fallon Law PC</a>
+<nav aria-label="Main"><a href="/new-clients/" aria-current="page">New clients</a><a href="/current-clients/">Current clients</a><a href="/how-we-work/">How we work</a><a href="https://docktmastr.fallonlaw.ai/">Docket Master</a></nav>
+</div></header>
+<main id="main">
+<div class="peach"><div class="w band stack">
+<h1>Tell us what is going on.</h1>
+<p class="lead">Calling is fastest. If you would rather write it down, answer the questions below and they go to Brad by email.</p>
+<div class="row"><a class="btn" href="tel:+16784536411">Call (678) 453-6411</a><a class="btn alt" href="sms:+16784536411">Text us</a></div>
+</div></div>
+<div class="band"><div class="w side">
+<div class="stack">
+<h2>Before you send anything</h2>
+<p>Leave out Social Security numbers, account numbers, passwords and secrets. We have to check for conflicts of interest before we can take a case, so please name everyone on the other side.</p>
+<p><strong>Do you have a deadline?</strong> If you were served with a lawsuit, have a hearing date, or are facing a foreclosure or garnishment, call. Do not wait for a reply to an email.</p>
+<p class="small">Sending this does not make you a client and does not stop any deadline from running.</p>
+</div>
+<form id="intake">
+<div><label for="topic">What is this about?</label>
+<select id="topic" name="topic" required>
+<option value="">Choose one</option>
+<option>My business is in financial trouble</option>
+<option>Personal bankruptcy</option>
+<option>Someone owes me money or I have a judgment</option>
+<option>A business dispute or lawsuit</option>
+<option>An SBA or EIDL loan</option>
+<option>Something else</option>
+</select></div>
+<div id="sba" class="note stack" hidden><p><strong>SBA and EIDL loans work a little differently.</strong> We get so many of these calls that we handle them through a paid session with Brad, not an open-ended phone call. Our <a href="https://fallonbusinesslaw.com/sba-loan-workout/">SBA loan guides</a> are free and answer many of the common questions.</p></div>
+<div class="pair">
+<div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+<div><label for="phone">Best phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+</div>
+<div><label for="biz">Business name <span class="hint">if there is one</span></label><input id="biz" name="biz" autocomplete="organization"></div>
+<div><label for="other">Who is on the other side? <span class="hint">people, companies, lenders</span></label><input id="other" name="other"></div>
+<div><label for="when">Any deadline or court date?</label><input id="when" name="when" placeholder="For example: answer due January 15"></div>
+<div><label for="what">What happened, and what do you want to happen next?</label><textarea id="what" name="what" required></textarea></div>
+<button class="btn" type="submit">Put this in an email to Brad</button>
+<p class="small">This opens your own email app with your answers filled in. This page does not store them, and nothing goes out until you press send.</p>
+<div id="done" class="note stack" role="status" hidden><p><strong>Check your email app and press send.</strong> If nothing opened, copy your answers and email them to <a href="mailto:brad@fallonbusinesslaw.com">brad@fallonbusinesslaw.com</a>.</p><button class="btn alt" type="button" id="copy">Copy my answers</button></div>
+</form>
+</div></div>
+<div class="pale band"><div class="w side">
+<h2>What happens next</h2>
+<ul class="list">
+<li><h3>We check for conflicts</h3><p>We make sure we do not already represent someone on the other side.</p></li>
+<li><h3>You talk with Brad</h3><p>He will tell you whether he can help and what he would do first. If another lawyer is a better fit, he will say so.</p></li>
+<li><h3>You get the terms in writing</h3><p>The engagement agreement sets out the work and the fee. We start once you have signed it.</p></li>
+</ul>
+</div></div>
+<script>
+{
+const f=document.getElementById('intake'),done=document.getElementById('done'),copy=document.getElementById('copy');
+const v=n=>f.elements[n].value.trim();
+const text=()=>[['About',v('topic')],['Name',v('name')],['Phone',v('phone')],['Business',v('biz')],['Other side',v('other')],['Deadline or court date',v('when')],['What happened',v('what')]].filter(r=>r[1]).map(r=>r[0]+': '+r[1]).join('\r\n\r\n');
+f.elements.topic.addEventListener('change',()=>{document.getElementById('sba').hidden=!v('topic').startsWith('An SBA')});
+f.addEventListener('submit',e=>{e.preventDefault();done.hidden=false;
+location.href='mailto:brad@fallonbusinesslaw.com?subject='+encodeURIComponent('New client: '+v('name'))+'&body='+encodeURIComponent(text())});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());copy.textContent='Copied'}catch{copy.textContent='Copy failed. Please select your answers and copy them.'}});
+}
+</script>
+</main>
+<footer><div class="w">
+<div>
+<p><strong>Fallon Law PC</strong><br>1201 W. Peachtree St. NW, Suite 2300<br>Atlanta, Georgia 30309</p>
+<p><a href="tel:+16784536411">(678) 453-6411</a><br><a href="mailto:brad@fallonbusinesslaw.com">brad@fallonbusinesslaw.com</a></p>
+</div>
+<div>
+<p><a href="/policy/">AI policy</a> &nbsp; <a href="https://fallonbusinesslaw.com/">Main firm website</a> &nbsp; <a href="https://fallonbusinesslaw.com/privacy-policy">Privacy policy</a></p>
+<p>Attorney advertising. Brad Fallon is the attorney responsible for this site. It gives general information, not legal advice. Reading it or contacting the firm does not make you a client; that takes a signed engagement agreement. Results depend on the facts of each case.</p>
+<p>We are a debt relief agency. We help people file for bankruptcy relief under the Bankruptcy Code.</p>
+</div>
+</div></footer>
+</body>
+</html>
